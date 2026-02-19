@@ -1,0 +1,12 @@
+.camera-viewport {
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.camera-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}

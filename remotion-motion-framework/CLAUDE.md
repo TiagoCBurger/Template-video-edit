@@ -143,6 +143,84 @@ const badgeAnim = useScaleIn(30, 4)
 
 ---
 
+## Regras de Camera
+
+### Componente Camera
+- **SEMPRE** use o componente `<Camera>` de `@motion/core` para qualquer movimento de camera
+- **NUNCA** aplique transforms de camera (translate, scale, rotate) diretamente em Screens ou composicoes
+- O `<Camera>` deve ser o **wrapper direto** do conteudo da cena, dentro do `<AbsoluteFill>`
+- O `<Camera>` ja resolve overflow — nao adicione `overflow: hidden` nos filhos por conta disso
+
+### Overscan (evitar corte)
+- Sempre que usar zoom > 1, passe a prop `overscan` para evitar corte nas bordas
+- Regra pratica: `overscan = (zoom - 1) * largura * 0.6`
+- Exemplo para zoom ate 1.5 em 1920px: `overscan={200}`
+
+```tsx
+// Correto
+<Camera zoom={zoom} overscan={200}>
+  <DashboardScreen />
+</Camera>
+
+// Errado — vai cortar nas bordas
+<Camera zoom={zoom}>
+  <DashboardScreen />
+</Camera>
+```
+
+### Hooks de movimento
+Use sempre os hooks padronizados de `@motion/core`. Nunca calcule movimentos de camera inline:
+
+| Hook | Quando usar |
+|---|---|
+| `useKenBurns` | Zoom lento + pan. Ideal para slides de apresentacao |
+| `useZoomIn` | Revelar um detalhe com foco dramatico |
+| `useZoomOut` | Revelar o contexto apos mostrar detalhe |
+| `usePan` | Mover entre secoes de uma tela larga |
+| `useCameraShake` | Impacto, erro, atencao |
+| `combineCameraMoves` | Combinar dois ou mais movimentos |
+
+### Padrao de uso na cena
+
+```tsx
+import { Camera, useKenBurns, useCameraShake, combineCameraMoves } from '@motion/core'
+
+export const MinhaScene: React.FC = () => {
+  const kenBurns = useKenBurns({ intensity: 0.8 })
+  const shake    = useCameraShake({ from: 45, duration: 12, intensity: 6 })
+  const camera   = combineCameraMoves(kenBurns, shake)
+
+  return (
+    <AbsoluteFill style={{ background: tokens.color.surface }}>
+      <Camera {...camera} overscan={150}>
+        <DashboardScreen />
+      </Camera>
+    </AbsoluteFill>
+  )
+}
+```
+
+### O que NUNCA fazer
+
+```tsx
+// Errado — Transform direto na Screen
+<DashboardScreen style={{ transform: `scale(${zoom})` }} />
+
+// Errado — Transform no AbsoluteFill
+<AbsoluteFill style={{ transform: `translateX(${x}px)` }}>
+
+// Errado — Zoom sem overscan (vai cortar)
+<Camera zoom={1.4}>
+  <Screen />
+</Camera>
+
+// Errado — Calcular movimento inline na cena
+const x = Math.sin(frame) * 10  // use useCameraShake
+const zoom = frame / 30         // use useZoomIn ou interpolate com clamp
+```
+
+---
+
 ## Regras de Screens
 
 Quando criar ou adaptar uma Screen:
