@@ -19,7 +19,7 @@ import { DEFAULT_MONETRA_DATA } from '../screens/MonetraDashboard/types'
 import type { MonetraDashboardData } from '../screens/MonetraDashboard/types'
 
 /* ── Camera ── */
-const CHART_CY = 720                       // centro vertical do chart (header + SVG + labels)
+const CHART_CY = 790                       // centro vertical do chart (header + SVG + labels)
 const CHART_LEFT_CX = 450                   // lado esquerdo (Jan)
 const CHART_RIGHT_CX = 1100                 // highlighted bar (Aug)
 const TARGET_TY = 540 - CHART_CY           // -110  — sobe o chart para o centro
@@ -55,7 +55,7 @@ export const RevenueChartCloseup: React.FC<RevenueChartCloseupProps> = ({ data: 
     frame,
     [TRACK_START, TRACK_END],
     [0, 1],
-    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.inOut(Easing.cubic) },
+    { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.out(Easing.quad) },
   )
   const currentCX = CHART_LEFT_CX + trackProgress * (CHART_RIGHT_CX - CHART_LEFT_CX)
   const tx = 960 - currentCX
@@ -112,8 +112,8 @@ export const RevenueChartCloseup: React.FC<RevenueChartCloseupProps> = ({ data: 
               transform: `translateY(${floatY}px) rotateY(${rotateY}deg) rotateX(${rotateX}deg)`,
               transformOrigin: 'center center',
               transformStyle: 'preserve-3d',
-              maskImage: 'radial-gradient(ellipse 60% 52% at 50% 65%, black 42%, transparent 94%)',
-              WebkitMaskImage: 'radial-gradient(ellipse 60% 52% at 50% 65%, black 42%, transparent 94%)',
+              maskImage: 'radial-gradient(ellipse 60% 54% at 50% 70%, black 42%, transparent 94%)',
+              WebkitMaskImage: 'radial-gradient(ellipse 60% 54% at 50% 70%, black 42%, transparent 94%)',
             }}
           >
             {/* Dashboard 1920×1080 */}
