@@ -1,0 +1,15 @@
+import React from 'react'
+import { useCurrentFrame } from 'remotion'
+import { tokens } from '@motion/core'
+import './{{Name}}.css'
+import type { {{Name}}Props } from './types'
+
+export const {{Name}}: React.FC<{{Name}}Props> = ({ theme = 'dark' }) => {
+  const frame = useCurrentFrame()
+
+  return (
+    <div className="{{name}}-screen" data-theme={theme}>
+      {/* Implemente a tela aqui */}
+    </div>
+  )
+}

@@ -1,0 +1,30 @@
+import React from 'react'
+import { useCurrentFrame, interpolate } from 'remotion'
+import { tokens } from '@motion/core'
+
+export interface {{Name}}Props {
+  children: React.ReactNode
+  from?: number
+  duration?: number
+  style?: React.CSSProperties
+}
+
+export const {{Name}}: React.FC<{{Name}}Props> = ({
+  children,
+  from = 0,
+  duration = tokens.motion.durationNormal,
+  style,
+}) => {
+  const frame = useCurrentFrame()
+
+  const progress = interpolate(frame, [from, from + duration], [0, 1], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  })
+
+  return (
+    <div style={ { ...style } }>
+      {children}
+    </div>
+  )
+}

@@ -1,0 +1,16 @@
+import React from 'react'
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion'
+import { tokens, FadeIn } from '@motion/core'
+
+export const {{Name}}: React.FC = () => {
+  const frame = useCurrentFrame()
+  const { fps, durationInFrames } = useVideoConfig()
+
+  return (
+    <AbsoluteFill style={ { background: tokens.color.surface } }>
+      <FadeIn duration={tokens.motion.durationNormal}>
+        {/* Conteúdo da cena */}
+      </FadeIn>
+    </AbsoluteFill>
+  )
+}

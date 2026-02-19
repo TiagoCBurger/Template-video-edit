@@ -1,0 +1,66 @@
+export const tokens = {
+  color: {
+    brand: 'var(--color-brand)',
+    brandLight: 'var(--color-brand-light)',
+    brandDark: 'var(--color-brand-dark)',
+    brandBg: 'var(--color-brand-bg)',
+    brandGlow: 'var(--color-brand-glow)',
+    brandShadow: 'var(--color-brand-shadow)',
+    surface: 'var(--color-surface)',
+    surfaceElevated: 'var(--color-surface-elevated)',
+    surfaceHover: 'var(--color-surface-hover)',
+    onSurface: 'var(--color-on-surface)',
+    onSurfaceMuted: 'var(--color-on-surface-muted)',
+    onSurfaceFaint: 'var(--color-on-surface-faint)',
+    accent: 'var(--color-accent)',
+    border: 'var(--color-border)',
+    overlay: 'var(--color-overlay)',
+    warning: 'var(--color-warning)',
+    success: 'var(--color-success)',
+    danger: 'var(--color-danger)',
+    surfaceDark: 'var(--color-surface-dark)',
+    effectFringeLeft: 'var(--color-effect-fringe-left)',
+    effectFringeRight: 'var(--color-effect-fringe-right)',
+  },
+  font: {
+    display: 'var(--font-display)',
+    body: 'var(--font-body)',
+    mono: 'var(--font-mono)',
+  },
+  fontSize: {
+    xs: 'var(--font-size-xs)',
+    sm: 'var(--font-size-sm)',
+    md: 'var(--font-size-md)',
+    lg: 'var(--font-size-lg)',
+    xl: 'var(--font-size-xl)',
+    '2xl': 'var(--font-size-2xl)',
+    '3xl': 'var(--font-size-3xl)',
+    '4xl': 'var(--font-size-4xl)',
+  },
+  radius: {
+    sm: 'var(--radius-sm)',
+    md: 'var(--radius-md)',
+    lg: 'var(--radius-lg)',
+    xl: 'var(--radius-xl)',
+    '2xl': 'var(--radius-2xl)',
+    '3xl': 'var(--radius-3xl)',
+    full: 'var(--radius-full)',
+  },
+  spacing: {
+    xs: 'var(--spacing-xs)',
+    sm: 'var(--spacing-sm)',
+    md: 'var(--spacing-md)',
+    lg: 'var(--spacing-lg)',
+    xl: 'var(--spacing-xl)',
+    '2xl': 'var(--spacing-2xl)',
+  },
+  // Valores numéricos para uso com interpolate() do Remotion
+  motion: {
+    durationFast: 8, // frames
+    durationNormal: 15,
+    durationSlow: 30,
+    durationVerySlow: 45,
+  },
+} as const
+
+export type Tokens = typeof tokens

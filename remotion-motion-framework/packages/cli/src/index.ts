@@ -1,0 +1,6 @@
+export { addScreen } from './commands/add-screen'
+export { addScene } from './commands/add-scene'
+export { addSequence } from './commands/add-sequence'
+export { addEffect } from './commands/add-effect'
+export { addTransition } from './commands/add-transition'
+export { init } from './commands/init'

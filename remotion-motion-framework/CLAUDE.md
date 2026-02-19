@@ -1,0 +1,208 @@
+# Motion Design Framework — Instruções para Claude Code
+
+Você está trabalhando em um **Remotion Motion Design Framework** profissional.
+Leia e siga TODAS as regras abaixo antes de criar ou modificar qualquer arquivo.
+
+---
+
+## Arquitetura
+
+Este é um monorepo com três partes:
+- `packages/core` — engine do sistema, exportado como `@motion/core`
+- `packages/cli` — CLI de scaffolding, exportado como `@motion/cli`
+- `src/` — projeto Remotion que usa o core (template para novos projetos)
+
+---
+
+## Regras de Design System
+
+### Tokens
+- **NUNCA** use valores de cor, fonte, espaçamento ou radius hardcoded em componentes do `packages/core`
+- **SEMPRE** use `tokens.color.X`, `tokens.font.X`, etc. de `@motion/core`
+- Os tokens são CSS Variables — os valores reais ficam em `src/brand/tokens.ts`
+- Para animações com `interpolate()`, use os valores numéricos de `tokens.motion.*`
+
+### CSS
+- Componentes do `core` usam CSS Modules ou CSS com namespace BEM: `.component-name__element`
+- Screens em `src/screens/` usam namespace `.{nome-kebab}-screen` e `.{nome-kebab}-screen__{elemento}`
+- **NUNCA** use Tailwind. **NUNCA** use inline styles com valores hardcoded de cores/fontes
+- CSS Variables do brand são injetadas via `<InjectTheme vars={brandTokens}>` no Root
+
+### Regra obrigatória: Propriedades de estilo via CSS Tokens
+
+**TODA propriedade visual DEVE usar tokens.** Ao editar qualquer propriedade de estilo — seja em CSS, inline styles ou JSX — use EXCLUSIVAMENTE os tokens do sistema. Nunca insira valores literais.
+
+#### Cores
+```css
+/* Correto */
+color: var(--color-on-surface);
+background: var(--color-surface);
+border-color: var(--color-border);
+
+/* Errado */
+color: #f8fafc;
+background: rgb(15, 23, 42);
+border-color: rgba(255,255,255,0.08);
+```
+
+Tokens disponíveis: `--color-brand`, `--color-brand-light`, `--color-brand-dark`, `--color-surface`, `--color-surface-elevated`, `--color-on-surface`, `--color-on-surface-muted`, `--color-accent`, `--color-border`, `--color-overlay`
+
+#### Tipografia
+```css
+/* Correto */
+font-family: var(--font-display);
+font-size: var(--font-size-lg);
+
+/* Errado */
+font-family: "Inter", sans-serif;
+font-size: 20px;
+```
+
+Tokens disponíveis: `--font-display`, `--font-body`, `--font-mono` | `--font-size-xs` a `--font-size-4xl`
+
+#### Espaçamento
+```css
+/* Correto */
+padding: var(--spacing-md);
+gap: var(--spacing-sm);
+margin-bottom: var(--spacing-lg);
+
+/* Errado */
+padding: 16px;
+gap: 8px;
+margin-bottom: 24px;
+```
+
+Tokens disponíveis: `--spacing-xs` (4px), `--spacing-sm` (8px), `--spacing-md` (16px), `--spacing-lg` (24px), `--spacing-xl` (40px), `--spacing-2xl` (64px)
+
+#### Border Radius
+```css
+/* Correto */
+border-radius: var(--radius-md);
+
+/* Errado */
+border-radius: 8px;
+```
+
+Tokens disponíveis: `--radius-sm` (4px), `--radius-md` (8px), `--radius-lg` (12px), `--radius-xl` (20px), `--radius-full` (9999px)
+
+#### Em TypeScript/JSX (inline styles)
+```tsx
+/* Correto */
+import { tokens } from '@motion/core'
+
+<div style={{ color: tokens.color.brand, padding: tokens.spacing.md }}>
+
+/* Errado */
+<div style={{ color: '#6366f1', padding: '16px' }}>
+```
+
+#### Duração de animações
+```tsx
+/* Correto */
+const delay = tokens.motion.durationFast;  // 8 frames
+const duration = tokens.motion.durationNormal; // 15 frames
+
+/* Errado */
+const delay = 8;
+const duration = 15;
+```
+
+**Se o token necessário não existir**, crie um novo token em `packages/core/src/design-system/tokens.ts` e o valor correspondente em `src/brand/tokens.ts` — nunca use o valor diretamente.
+
+---
+
+## Regras de Animação
+
+- Use sempre `useCurrentFrame()` e `useVideoConfig()` do Remotion
+- Para animações físicas: use `spring()` com as configs de `springs.*` de `@motion/core`
+- Para interpolações: use `interpolate()` com `extrapolateLeft/Right: 'clamp'`
+- Para curvas customizadas: use `easings.*` de `@motion/core`
+- **NUNCA** use `setTimeout`, `setInterval` ou CSS animations/transitions — tudo via frame
+
+### Regra obrigatória: Todo elemento de tela DEVE ser animado
+
+**TODOS os elementos visíveis de uma Screen ou composição DEVEM ter animação de entrada.** Nenhum elemento deve aparecer estático "do nada" — cada um precisa de uma transição de entrada (fade, slide, scale, spring, etc.).
+
+Ao criar ou modificar uma Screen:
+- **Cards, textos, ícones, badges, linhas** — todos devem entrar com animação (ex: `useSlideUp`, `useScaleIn`, `spring()`)
+- **Stagger** os delays entre elementos irmãos (ex: cards em sequência com 4-8 frames entre cada)
+- **Hierarquia de profundidade** — elementos de container entram primeiro, conteúdo interno depois
+- Use os hooks de animação existentes em `components/hooks.ts` ou crie novos seguindo o padrão
+- A prop `isStatic` desabilita as animações apenas para uso interno em closeup scenes — mas a Screen principal SEMPRE deve animar
+
+```tsx
+/* Correto — todo elemento tem animação de entrada */
+const cardAnim = useSlideUp(20, 3)
+const titleAnim = useSlideDown(10, 2)
+const badgeAnim = useScaleIn(30, 4)
+
+/* Errado — elemento aparece sem animação */
+<div>Static content with no animation</div>
+```
+
+---
+
+## Regras de Screens
+
+Quando criar ou adaptar uma Screen:
+
+1. **Destino:** `src/screens/{NomeDaTela}/`
+2. **Arquivos obrigatórios:** `index.ts`, `{NomeDaTela}.tsx`, `{NomeDaTela}.css`, `types.ts`
+3. **Subcomponentes** ficam em `src/screens/{NomeDaTela}/components/`
+4. **Estilo:** CSS scoped com namespace `.{nome-kebab}-screen`
+5. **Tokens:** use `var(--color-brand)` etc. no CSS — nunca valores fixos
+6. **Props:** sempre tipar com `{NomeDaTela}Props`
+7. **Wireframe configurável:** a Screen deve ser um wireframe — estrutura e animações prontas, mas **todo conteúdo textual deve vir via props** com defaults genéricos (ex: `"Card Title"`, `"Description text"`, `"Value"`). Isso permite trocar o conteúdo facilmente sem alterar a estrutura.
+8. **Props de dados:** defina um tipo `{NomeDaTela}Data` com toda a informação textual/dados da tela, e exporte um objeto `DEFAULT_{NOME}_DATA` com valores wireframe. O componente principal recebe `data?: Partial<{NomeDaTela}Data>` e faz merge com os defaults.
+
+Ao adaptar uma tela de outro projeto (Tailwind, inline styles, etc.):
+- Extraia a estrutura e lógica visual
+- Substitua todas as classes/valores por tokens do sistema
+- **Substitua todo conteúdo hardcoded por props** com defaults wireframe
+- Separe em subcomponentes se houver seções distintas (header, sidebar, cards, etc.)
+
+---
+
+## Regras de Composições (Scenes)
+
+- Toda composição usa `<AbsoluteFill>` como wrapper raiz
+- Use `<InjectTheme>` se a composição não estiver no Root (para preview isolado)
+- Estruture o timing com comentários: `// frame 0-20: entrada`, `// frame 20-80: main`, etc.
+- Use `<Series>` para sequências de cenas, `<Sequence>` para sobreposições
+
+---
+
+## Quando adicionar novos artefatos
+
+**Prefira usar o CLI:**
+```bash
+pnpm motion add screen NomeDaTela
+pnpm motion add scene NomeDaCena
+pnpm motion add sequence NomeDaSequencia
+```
+
+Se criar manualmente, siga os templates em `packages/cli/src/templates/`.
+
+---
+
+## Exports
+
+```ts
+// Correto
+import { tokens, FadeIn, springs, ScreenMockup } from '@motion/core'
+import { brandTokens } from '../brand/tokens'
+
+// Errado
+import { tokens } from '../../packages/core/src/design-system/tokens'
+```
+
+---
+
+## Checklist antes de commitar
+
+- [ ] Nenhum valor hardcoded de cor, fonte ou espaçamento
+- [ ] Toda animação usa `useCurrentFrame()`, não CSS
+- [ ] Screens têm CSS com namespace próprio
+- [ ] Novos componentes exportados no `index.ts` do seu pacote
+- [ ] Types explícitos em todos os props (sem `any`)
