@@ -3,28 +3,35 @@ import { Composition } from 'remotion';
 import { InjectTheme } from '@motion/core';
 import { brandTokens } from './brand/tokens';
 import { formats, defaultFormat } from './brand/formats';
-import { ExampleSequence } from './sequences/ExampleSequence';
-import { TitleScene } from './compositions/TitleScene';
+
+// Sequences and their components
+import { IntroSequence, TitleScene, FlickerText, LetterRevealText } from './sequences/IntroSequence';
+import { GreenhouseSequence, GreenhouseReveal, FarmFlickerText, ActivityCloseup } from './sequences/GreenhouseSequence';
+import {
+  MonetraSequence,
+  RevenueChartCloseup,
+  StatCardsCloseup,
+  CreditCardCloseup,
+  SmartWalletCloseup,
+  CriticalAlertCloseup,
+  DataPulseText
+} from './sequences/MonetraSequence';
+
+// Screens
 import { GreenhouseDashboard } from './screens/GreenhouseDashboard';
-import { CriticalAlertCloseup } from './compositions/CriticalAlertCloseup';
-import { ActivityCloseup } from './compositions/ActivityCloseup';
-import { FlickerText } from './compositions/FlickerText';
-import { LetterRevealText } from './compositions/LetterRevealText';
-import { FarmFlickerText } from './compositions/FarmFlickerText';
-import { GreenhouseReveal } from './compositions/GreenhouseReveal';
-import { DataPulseText } from './compositions/DataPulseText';
 import { MonetraDashboard } from './screens/MonetraDashboard';
-import { MonetraSequence } from './sequences/MonetraSequence';
-import { SmartWalletCloseup } from './compositions/SmartWalletCloseup';
-import { RevenueChartCloseup } from './compositions/RevenueChartCloseup';
-import { CreditCardCloseup } from './compositions/CreditCardCloseup';
-import { StatCardsCloseup } from './compositions/StatCardsCloseup';
 
 const format = formats[defaultFormat];
 
-const ThemedExampleSequence: React.FC = () => (
+const ThemedIntroSequence: React.FC = () => (
   <InjectTheme vars={brandTokens}>
-    <ExampleSequence />
+    <IntroSequence />
+  </InjectTheme>
+);
+
+const ThemedGreenhouseSequence: React.FC = () => (
+  <InjectTheme vars={brandTokens}>
+    <GreenhouseSequence />
   </InjectTheme>
 );
 
@@ -121,74 +128,19 @@ const ThemedStatCardsCloseup: React.FC = () => (
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {/* Sequences */}
       <Composition
-        id="GreenhouseDashboard"
-        component={ThemedGreenhouseDashboard}
-        durationInFrames={300}
+        id="IntroSequence"
+        component={ThemedIntroSequence}
+        durationInFrames={210}
         fps={format.fps}
         width={format.width}
         height={format.height}
       />
       <Composition
-        id="CriticalAlertCloseup"
-        component={ThemedCriticalAlertCloseup}
-        durationInFrames={180}
-        fps={format.fps}
-        width={format.width}
-        height={format.height}
-      />
-      <Composition
-        id="ActivityCloseup"
-        component={ThemedActivityCloseup}
-        durationInFrames={180}
-        fps={format.fps}
-        width={format.width}
-        height={format.height}
-      />
-      <Composition
-        id="FlickerText"
-        component={ThemedFlickerText}
-        durationInFrames={150}
-        fps={format.fps}
-        width={format.width}
-        height={format.height}
-      />
-      <Composition
-        id="LetterRevealText"
-        component={ThemedLetterRevealText}
-        durationInFrames={150}
-        fps={format.fps}
-        width={format.width}
-        height={format.height}
-      />
-      <Composition
-        id="FarmFlickerText"
-        component={ThemedFarmFlickerText}
-        durationInFrames={150}
-        fps={format.fps}
-        width={format.width}
-        height={format.height}
-      />
-      <Composition
-        id="GreenhouseReveal"
-        component={ThemedGreenhouseReveal}
-        durationInFrames={150}
-        fps={format.fps}
-        width={format.width}
-        height={format.height}
-      />
-      <Composition
-        id="DataPulseText"
-        component={ThemedDataPulseText}
-        durationInFrames={150}
-        fps={format.fps}
-        width={format.width}
-        height={format.height}
-      />
-      <Composition
-        id="MonetraDashboard"
-        component={ThemedMonetraDashboard}
-        durationInFrames={300}
+        id="GreenhouseSequence"
+        component={ThemedGreenhouseSequence}
+        durationInFrames={210}
         fps={format.fps}
         width={format.width}
         height={format.height}
@@ -201,26 +153,82 @@ export const RemotionRoot: React.FC = () => {
         width={format.width}
         height={format.height}
       />
+
+      {/* Screens */}
       <Composition
-        id="SmartWalletCloseup"
-        component={ThemedSmartWalletCloseup}
-        durationInFrames={240}
+        id="GreenhouseDashboard"
+        component={ThemedGreenhouseDashboard}
+        durationInFrames={300}
         fps={format.fps}
         width={format.width}
         height={format.height}
       />
+      <Composition
+        id="MonetraDashboard"
+        component={ThemedMonetraDashboard}
+        durationInFrames={300}
+        fps={format.fps}
+        width={format.width}
+        height={format.height}
+      />
+
+      {/* Intro Components */}
+      <Composition
+        id="TitleScene"
+        component={ThemedTitleScene}
+        durationInFrames={150}
+        fps={format.fps}
+        width={format.width}
+        height={format.height}
+      />
+      <Composition
+        id="FlickerText"
+        component={ThemedFlickerText}
+        durationInFrames={60}
+        fps={format.fps}
+        width={format.width}
+        height={format.height}
+      />
+      <Composition
+        id="LetterRevealText"
+        component={ThemedLetterRevealText}
+        durationInFrames={60}
+        fps={format.fps}
+        width={format.width}
+        height={format.height}
+      />
+
+      {/* Greenhouse Components */}
+      <Composition
+        id="GreenhouseReveal"
+        component={ThemedGreenhouseReveal}
+        durationInFrames={90}
+        fps={format.fps}
+        width={format.width}
+        height={format.height}
+      />
+      <Composition
+        id="FarmFlickerText"
+        component={ThemedFarmFlickerText}
+        durationInFrames={60}
+        fps={format.fps}
+        width={format.width}
+        height={format.height}
+      />
+      <Composition
+        id="ActivityCloseup"
+        component={ThemedActivityCloseup}
+        durationInFrames={60}
+        fps={format.fps}
+        width={format.width}
+        height={format.height}
+      />
+
+      {/* Monetra Components */}
       <Composition
         id="RevenueChartCloseup"
         component={ThemedRevenueChartCloseup}
-        durationInFrames={240}
-        fps={format.fps}
-        width={format.width}
-        height={format.height}
-      />
-      <Composition
-        id="CreditCardCloseup"
-        component={ThemedCreditCardCloseup}
-        durationInFrames={240}
+        durationInFrames={100}
         fps={format.fps}
         width={format.width}
         height={format.height}
@@ -228,7 +236,39 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="StatCardsCloseup"
         component={ThemedStatCardsCloseup}
-        durationInFrames={240}
+        durationInFrames={100}
+        fps={format.fps}
+        width={format.width}
+        height={format.height}
+      />
+      <Composition
+        id="CreditCardCloseup"
+        component={ThemedCreditCardCloseup}
+        durationInFrames={100}
+        fps={format.fps}
+        width={format.width}
+        height={format.height}
+      />
+      <Composition
+        id="SmartWalletCloseup"
+        component={ThemedSmartWalletCloseup}
+        durationInFrames={100}
+        fps={format.fps}
+        width={format.width}
+        height={format.height}
+      />
+      <Composition
+        id="CriticalAlertCloseup"
+        component={ThemedCriticalAlertCloseup}
+        durationInFrames={100}
+        fps={format.fps}
+        width={format.width}
+        height={format.height}
+      />
+      <Composition
+        id="DataPulseText"
+        component={ThemedDataPulseText}
+        durationInFrames={100}
         fps={format.fps}
         width={format.width}
         height={format.height}

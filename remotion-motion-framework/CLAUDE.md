@@ -7,10 +7,21 @@ Leia e siga TODAS as regras abaixo antes de criar ou modificar qualquer arquivo.
 
 ## Arquitetura
 
-Este é um monorepo com três partes:
-- `packages/core` — engine do sistema, exportado como `@motion/core`
-- `packages/cli` — CLI de scaffolding, exportado como `@motion/cli`
-- `src/` — projeto Remotion que usa o core (template para novos projetos)
+Este é um monorepo com estrutura híbrida (open-source + comercial):
+
+### Pacotes Públicos (npm)
+- `packages/core` — engine do sistema, exportado como `@framecraft/core`
+- `packages/cli` — CLI de scaffolding, exportado como `@framecraft/cli`
+- `packages/create-framecraft` — CLI de criação de projetos (tipo create-t3-app)
+
+### Código de Desenvolvimento
+- `examples-source/` — exemplos de uso (copiados para template base)
+- `editor-source/` — editor visual (copiado para template base)
+
+### Template Base
+- `packages/create-framecraft/templates/base/` — template scaffolded para clientes
+  - Estrutura: `brand/`, `screens/`, `sequences/`
+  - Cada sequence contém seus próprios componentes em `sequences/{Nome}/components/`
 
 ---
 
@@ -242,25 +253,93 @@ Ao adaptar uma tela de outro projeto (Tailwind, inline styles, etc.):
 
 ---
 
-## Regras de Composições (Scenes)
+## Regras de Sequences
 
-- Toda composição usa `<AbsoluteFill>` como wrapper raiz
-- Use `<InjectTheme>` se a composição não estiver no Root (para preview isolado)
-- Estruture o timing com comentários: `// frame 0-20: entrada`, `// frame 20-80: main`, etc.
-- Use `<Series>` para sequências de cenas, `<Sequence>` para sobreposições
+**Estrutura organizacional:** Sequences são a unidade principal de organização. Cada sequence agrupa componentes relacionados dentro de sua própria pasta.
+
+### Estrutura de Pastas
+
+```
+src/
+├── brand/              # Design tokens e tema
+├── screens/            # Telas completas (dashboards, páginas)
+└── sequences/          # Sequências de vídeo
+    ├── IntroSequence/
+    │   ├── IntroSequence.tsx      # Arquivo principal da sequence
+    │   ├── index.ts               # Exports
+    │   └── components/            # Componentes desta sequence
+    │       ├── TitleScene.tsx
+    │       ├── FlickerText.tsx
+    │       └── LetterRevealText.tsx
+    ├── GreenhouseSequence/
+    │   ├── GreenhouseSequence.tsx
+    │   ├── index.ts
+    │   └── components/
+    │       ├── GreenhouseReveal.tsx
+    │       └── FarmFlickerText.tsx
+    └── MonetraSequence/
+        ├── MonetraSequence.tsx
+        ├── index.ts
+        └── components/
+            ├── RevenueChartCloseup.tsx
+            └── StatCardsCloseup.tsx
+```
+
+### Regras para Sequences
+
+1. **Arquivo principal da sequence** (`{Nome}Sequence.tsx`):
+   - Usa `<AbsoluteFill>` como wrapper raiz
+   - Organiza componentes com `<Series>` ou `<Sequence>`
+   - Define o timing e transições entre componentes
+   - Use `<InjectTheme>` se não estiver no Root
+
+2. **Componentes da sequence** (`components/*.tsx`):
+   - São as "cenas" ou "composições" individuais
+   - Cada componente é auto-contido e reutilizável
+   - Toda composição usa `<AbsoluteFill>` como wrapper raiz
+   - Estruture o timing com comentários: `// frame 0-20: entrada`, etc.
+
+3. **Exports** (`index.ts`):
+   ```tsx
+   export { MonetraSequence } from './MonetraSequence'
+   export * from './components/RevenueChartCloseup'
+   export * from './components/StatCardsCloseup'
+   ```
+
+4. **Nomenclatura**:
+   - Sequence: `{Nome}Sequence.tsx` (ex: `IntroSequence.tsx`)
+   - Componentes: `{Nome}.tsx` (ex: `TitleScene.tsx`, `FlickerText.tsx`)
 
 ---
 
 ## Quando adicionar novos artefatos
 
+### Criar Nova Sequence
+
 **Prefira usar o CLI:**
 ```bash
-pnpm motion add screen NomeDaTela
-pnpm motion add scene NomeDaCena
-pnpm motion add sequence NomeDaSequencia
+pnpm framecraft add sequence NomeDaSequence
 ```
 
-Se criar manualmente, siga os templates em `packages/cli/src/templates/`.
+**Criação manual:**
+1. Criar pasta: `src/sequences/NomeDaSequence/`
+2. Criar arquivos:
+   - `NomeDaSequence.tsx` (arquivo principal)
+   - `index.ts` (exports)
+   - `components/` (pasta para componentes)
+3. Adicionar componentes em `components/`
+4. Exportar tudo no `index.ts`
+5. Registrar no `Root.tsx`
+
+### Criar Nova Screen
+
+**Prefira usar o CLI:**
+```bash
+pnpm framecraft add screen NomeDaTela
+```
+
+**Criação manual:**
+Siga os templates em `packages/cli/src/templates/`.
 
 ---
 
