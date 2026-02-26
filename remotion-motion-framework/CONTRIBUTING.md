@@ -64,8 +64,9 @@ pnpm build:packages
 # Watch mode for package development
 pnpm --filter @framecraft/core dev
 
-# Run examples for testing
-cd examples-source
+# Develop/test template base
+cd packages/create-framecraft/templates/base
+pnpm install
 pnpm dev
 
 # Run linter
@@ -169,10 +170,11 @@ Changes require:
 - Documentation updates
 - Tests (when applicable)
 
-### Private Code
+### Template Base & Private Code
 
-- `editor-source/` - Editor development
-- `examples-source/` - Examples development
+- `packages/create-framecraft/templates/base/` - Template base (editor + examples)
+  - Development happens here
+  - Changes automatically bundled in CLI
 - `premium/` - Premium templates (business team approval required)
 
 ## Areas for Contribution

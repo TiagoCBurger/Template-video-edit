@@ -98,8 +98,9 @@ pnpm --filter @framecraft/core build
 # Watch mode for packages
 pnpm --filter @framecraft/core dev
 
-# Run examples
-cd examples-source
+# Develop/test template base locally
+cd packages/create-framecraft/templates/base
+pnpm install
 pnpm dev
 ```
 
@@ -133,13 +134,14 @@ framecraft/
 │   ├── core/                   # @framecraft/core
 │   ├── cli/                    # @framecraft/cli
 │   └── create-framecraft/      # create-framecraft
+│       └── templates/base/     # Template base (editor + examples bundled)
+│           ├── editor/         # Visual editor
+│           └── src/            # Example sequences, screens, brand
 ├── apps/                        # Private applications
 │   ├── web/                    # Commercial website (TODO)
 │   └── docs/                   # Documentation site (TODO)
 ├── premium/                     # Premium templates (gated)
 │   └── templates/
-├── editor-source/               # Editor source code (for development)
-├── examples-source/             # Examples source code (for development)
 └── .github/workflows/           # CI/CD pipelines
 ```
 

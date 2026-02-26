@@ -14,14 +14,13 @@ Este é um monorepo com estrutura híbrida (open-source + comercial):
 - `packages/cli` — CLI de scaffolding, exportado como `@framecraft/cli`
 - `packages/create-framecraft` — CLI de criação de projetos (tipo create-t3-app)
 
-### Código de Desenvolvimento
-- `examples-source/` — exemplos de uso (copiados para template base)
-- `editor-source/` — editor visual (copiado para template base)
-
-### Template Base
-- `packages/create-framecraft/templates/base/` — template scaffolded para clientes
+### Template Base (desenvolvimento)
+- `packages/create-framecraft/templates/base/` — template completo bundled no CLI
+  - `editor/` — editor visual incluído no template
+  - `src/` — exemplos de sequences, screens e brand
   - Estrutura: `brand/`, `screens/`, `sequences/`
   - Cada sequence contém seus próprios componentes em `sequences/{Nome}/components/`
+  - **Desenvolvimento acontece aqui** — mudanças são automaticamente incluídas no CLI
 
 ---
 
