@@ -1,0 +1,57 @@
+.greenhouse-dashboard-screen__watering-animated {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.greenhouse-dashboard-screen__watering-glow {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-full);
+  background: var(--color-brand);
+  top: 0;
+  z-index: 0;
+}
+
+.greenhouse-dashboard-screen__watering-card {
+  background: var(--color-surface);
+  padding: 10px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  z-index: 1;
+  width: 80px;
+  border: 1px solid var(--color-border);
+  position: relative;
+}
+
+.greenhouse-dashboard-screen__watering-label {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--color-on-surface-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-family: var(--font-body);
+}
+
+.greenhouse-dashboard-screen__watering-bolt {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--color-brand-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.greenhouse-dashboard-screen__watering-line {
+  position: relative;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--color-brand), transparent);
+  margin-top: -1px;
+  z-index: 1;
+}

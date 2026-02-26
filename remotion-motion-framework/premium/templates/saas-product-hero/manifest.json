@@ -1,0 +1,15 @@
+{
+  "name": "saas-product-hero",
+  "displayName": "SaaS Product Hero",
+  "version": "1.0.0",
+  "description": "Modern SaaS product hero section with smooth animations",
+  "category": "marketing",
+  "tags": ["saas", "hero", "marketing", "product-demo"],
+  "preview": "https://framecraft.dev/templates/saas-product-hero/preview.mp4",
+  "thumbnail": "https://framecraft.dev/templates/saas-product-hero/thumbnail.jpg",
+  "requiredPlan": "starter",
+  "files": [
+    "compositions/SaasProductHero.tsx",
+    "compositions/FeatureHighlight.tsx"
+  ]
+}

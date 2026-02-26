@@ -1,0 +1,16 @@
+{
+  "name": "data-visualization",
+  "displayName": "Data Visualization Suite",
+  "version": "1.0.0",
+  "description": "Collection of animated data visualization components",
+  "category": "visualization",
+  "tags": ["data", "charts", "visualization", "analytics"],
+  "preview": "https://framecraft.dev/templates/data-visualization/preview.mp4",
+  "thumbnail": "https://framecraft.dev/templates/data-visualization/thumbnail.jpg",
+  "requiredPlan": "pro",
+  "files": [
+    "components/AnimatedBarChart.tsx",
+    "components/AnimatedLineChart.tsx",
+    "components/AnimatedPieChart.tsx"
+  ]
+}

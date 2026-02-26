@@ -1,9 +1,29 @@
 {
-  "name": "@motion/cli",
+  "name": "@framecraft/cli",
   "version": "0.1.0",
+  "description": "CLI tools for FrameCraft motion design framework",
   "bin": {
-    "motion": "bin/motion.ts"
+    "framecraft": "./dist/motion.js"
   },
+  "main": "./dist/motion.js",
+  "files": [
+    "dist",
+    "templates",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "framecraft",
+    "cli",
+    "scaffolding",
+    "remotion"
+  ],
   "dependencies": {
     "commander": "^12.0.0",
     "handlebars": "^4.7.0",

@@ -1,8 +1,35 @@
 {
-  "name": "@motion/core",
+  "name": "@framecraft/core",
   "version": "0.1.0",
-  "main": "src/index.ts",
-  "types": "src/index.ts",
+  "description": "Core components, effects, and transitions for FrameCraft motion design framework",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "remotion",
+    "motion-design",
+    "animation",
+    "video",
+    "react"
+  ],
   "peerDependencies": {
     "react": "^18.0.0",
     "remotion": "^4.0.0"

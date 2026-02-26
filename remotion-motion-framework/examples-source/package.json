@@ -1,0 +1,19 @@
+{
+  "name": "@framecraft/examples",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Example compositions and screens for FrameCraft (source code for development)",
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render"
+  },
+  "dependencies": {
+    "@framecraft/core": "workspace:*",
+    "react": "^18.3.1",
+    "remotion": "^4.0.257"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "typescript": "^5.7.2"
+  }
+}

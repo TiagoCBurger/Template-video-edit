@@ -1,0 +1,82 @@
+.greenhouse-dashboard-screen__alert-card {
+  background: var(--color-brand);
+  border-radius: 40px;
+  padding: var(--spacing-lg);
+  color: white;
+  box-shadow: 0 16px 40px -8px var(--color-brand-shadow);
+}
+
+.greenhouse-dashboard-screen__alert-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  font-family: var(--font-display);
+}
+
+.greenhouse-dashboard-screen__alert-subtitle {
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  opacity: 0.7;
+  margin: 0 0 28px 0;
+  font-family: var(--font-body);
+}
+
+.greenhouse-dashboard-screen__alert-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.greenhouse-dashboard-screen__alert-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.greenhouse-dashboard-screen__alert-item-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.greenhouse-dashboard-screen__alert-icon-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.greenhouse-dashboard-screen__alert-item-label {
+  font-size: var(--font-size-xs);
+  font-weight: 500;
+  opacity: 0.8;
+  margin: 0 0 2px 0;
+  font-family: var(--font-body);
+}
+
+.greenhouse-dashboard-screen__alert-item-desc {
+  font-size: 13px;
+  font-weight: 700;
+  margin: 0;
+  font-family: var(--font-body);
+}
+
+.greenhouse-dashboard-screen__alert-status {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.greenhouse-dashboard-screen__alert-status--fail {
+  background: rgba(0, 0, 0, 0.3);
+  border: none;
+}

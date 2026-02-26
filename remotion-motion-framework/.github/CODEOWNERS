@@ -1,0 +1,25 @@
+# FrameCraft CODEOWNERS
+# These owners will be the default owners for everything in the repo.
+# Unless a later match takes precedence, they will be requested for
+# review when someone opens a pull request.
+
+# Core packages - require core team approval
+/packages/core/ @framecraft/core-team
+/packages/cli/ @framecraft/core-team
+/packages/create-framecraft/ @framecraft/core-team
+
+# Premium templates - require business team + core team approval
+/premium/ @framecraft/business-team @framecraft/core-team
+
+# CI/CD workflows - require devops team approval
+/.github/workflows/ @framecraft/devops-team
+
+# Root config files - require core team approval
+/package.json @framecraft/core-team
+/pnpm-workspace.yaml @framecraft/core-team
+/turbo.json @framecraft/core-team
+/.changeset/config.json @framecraft/core-team
+
+# Web app (when created) - require fullstack team approval
+# /apps/web/ @framecraft/fullstack-team
+# /apps/docs/ @framecraft/docs-team

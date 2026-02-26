@@ -1,0 +1,44 @@
+{
+  "name": "create-framecraft",
+  "version": "0.1.0",
+  "description": "Scaffolding CLI for FrameCraft projects",
+  "type": "module",
+  "bin": {
+    "create-framecraft": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": [
+    "dist",
+    "templates",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "framecraft",
+    "create",
+    "scaffolding",
+    "cli",
+    "remotion",
+    "motion-design"
+  ],
+  "dependencies": {
+    "commander": "^12.0.0",
+    "inquirer": "^9.2.0",
+    "chalk": "^5.0.0",
+    "ora": "^8.0.0",
+    "fs-extra": "^11.0.0",
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0",
+    "@types/inquirer": "^9.0.0",
+    "@types/fs-extra": "^11.0.0"
+  }
+}

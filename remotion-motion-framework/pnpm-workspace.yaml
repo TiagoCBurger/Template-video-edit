@@ -1,3 +1,5 @@
 packages:
   - 'packages/*'
-  - 'src'
+  - 'apps/*'
+  - 'editor-source'
+  - 'examples-source'

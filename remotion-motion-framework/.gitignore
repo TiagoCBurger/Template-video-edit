@@ -6,3 +6,12 @@ out/
 .DS_Store
 .env
 .env.local
+.next/
+.vercel/
+*.log
+
+# Premium template source files (only manifests are tracked)
+premium/templates/*/!(manifest.json)
+
+# Local auth tokens
+.framecraft/

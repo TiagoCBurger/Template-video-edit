@@ -1,0 +1,16 @@
+{
+  "name": "finance-dashboard",
+  "displayName": "Finance Dashboard",
+  "version": "1.0.0",
+  "description": "Professional financial dashboard with animated charts and metrics",
+  "category": "dashboard",
+  "tags": ["finance", "dashboard", "charts", "data-visualization"],
+  "preview": "https://framecraft.dev/templates/finance-dashboard/preview.mp4",
+  "thumbnail": "https://framecraft.dev/templates/finance-dashboard/thumbnail.jpg",
+  "requiredPlan": "starter",
+  "files": [
+    "screens/FinanceDashboard/",
+    "compositions/RevenueChart.tsx",
+    "compositions/MetricCards.tsx"
+  ]
+}
