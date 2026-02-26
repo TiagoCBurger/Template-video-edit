@@ -4,7 +4,9 @@ import react from '@vitejs/plugin-react'
 import path from 'path'
 import fs from 'fs'
 
-const root = path.resolve(__dirname, '..')
+// When installed via npm, use FRAMECRAFT_PROJECT_ROOT env var
+// Otherwise, use parent directory (for development)
+const root = process.env.FRAMECRAFT_PROJECT_ROOT || path.resolve(__dirname, '..')
 
 function readBody(req: import('http').IncomingMessage): Promise<string> {
   return new Promise((resolve) => {
@@ -310,10 +312,8 @@ export default defineConfig({
   publicDir: path.resolve(root, 'public'),
   resolve: {
     alias: {
-      '@framecraft/core': path.resolve(root, 'packages/core/src'),
-      '@compositions': path.resolve(root, 'src/compositions'),
-      '@screens': path.resolve(root, 'src/screens'),
       '@brand': path.resolve(root, 'src/brand'),
+      '@screens': path.resolve(root, 'src/screens'),
       '@sequences': path.resolve(root, 'src/sequences'),
       // Dedupe React to avoid multiple instances
       react: path.resolve(__dirname, 'node_modules/react'),

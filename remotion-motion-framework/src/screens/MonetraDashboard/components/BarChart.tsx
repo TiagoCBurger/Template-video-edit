@@ -1,6 +1,6 @@
 import React from 'react'
 import { useCurrentFrame, useVideoConfig, spring, interpolate } from 'remotion'
-import { tokens } from '@motion/core'
+import { tokens } from '@framecraft/core'
 import { useSlideUp } from './hooks'
 import type { ChartData } from '../types'
 import './BarChart.css'

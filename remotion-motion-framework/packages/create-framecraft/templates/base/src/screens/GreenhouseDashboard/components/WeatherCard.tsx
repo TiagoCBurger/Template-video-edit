@@ -1,6 +1,6 @@
 import React from 'react'
 import { Img } from 'remotion'
-import { tokens } from '@motion/core'
+import { tokens } from '@framecraft/core'
 import { MaterialIcon } from './MaterialIcon'
 import { useScaleIn, useSlideUp, useCounter } from './hooks'
 import type { HeroCardData } from '../types'

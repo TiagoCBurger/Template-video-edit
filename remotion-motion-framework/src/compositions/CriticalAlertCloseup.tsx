@@ -1,6 +1,6 @@
 import React from 'react'
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring } from 'remotion'
-import { tokens } from '@motion/core'
+import { tokens } from '@framecraft/core'
 import { GreenhouseDashboard } from '../screens/GreenhouseDashboard'
 import type { DashboardData } from '../screens/GreenhouseDashboard'
 

@@ -1,6 +1,6 @@
 import React from 'react'
 import { useCurrentFrame, useVideoConfig, interpolate, Easing } from 'remotion'
-import { tokens } from '@motion/core'
+import { tokens } from '@framecraft/core'
 import { useFonts } from '../../brand/useFonts'
 import { Sidebar } from './components/Sidebar'
 import { TopBar } from './components/TopBar'

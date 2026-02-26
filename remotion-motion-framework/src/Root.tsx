@@ -1,6 +1,6 @@
 import React from 'react';
 import { Composition } from 'remotion';
-import { InjectTheme } from '@motion/core';
+import { InjectTheme } from '@framecraft/core';
 import { brandTokens } from './brand/tokens';
 import { formats, defaultFormat } from './brand/formats';
 import { ExampleSequence } from './sequences/ExampleSequence';

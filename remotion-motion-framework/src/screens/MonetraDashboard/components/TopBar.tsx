@@ -1,6 +1,6 @@
 import React from 'react'
 import { useCurrentFrame, useVideoConfig, spring, Img, staticFile } from 'remotion'
-import { tokens } from '@motion/core'
+import { tokens } from '@framecraft/core'
 import { MaterialIcon } from './MaterialIcon'
 import { useSlideDown, useScaleIn } from './hooks'
 import './TopBar.css'

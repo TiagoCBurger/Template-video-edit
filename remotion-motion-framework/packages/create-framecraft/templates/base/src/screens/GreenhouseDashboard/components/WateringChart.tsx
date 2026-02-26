@@ -1,6 +1,6 @@
 import React from 'react'
 import { useCurrentFrame, useVideoConfig, interpolate, spring, Easing } from 'remotion'
-import { tokens } from '@motion/core'
+import { tokens } from '@framecraft/core'
 
 const CHART_DAYS = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN']
 const CHART_VALS = [38, 65, 29, 92, 51, 18, 74]

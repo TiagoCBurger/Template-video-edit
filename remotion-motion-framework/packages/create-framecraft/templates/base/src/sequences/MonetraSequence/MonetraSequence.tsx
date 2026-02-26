@@ -1,9 +1,9 @@
 import React from 'react'
 import { AbsoluteFill, Series } from 'remotion'
-import { FlickerText } from '../compositions/FlickerText'
-import { MonetraDashboard } from '../screens/MonetraDashboard'
-import { LetterRevealText } from '../compositions/LetterRevealText'
-import { DataPulseText } from '../compositions/DataPulseText'
+import { FlickerText } from '../IntroSequence/components/FlickerText'
+import { MonetraDashboard } from '../../screens/MonetraDashboard'
+import { LetterRevealText } from '../IntroSequence/components/LetterRevealText'
+import { DataPulseText } from './components/DataPulseText'
 
 /* ── Finance-themed word schedule for FlickerText ────────── */
 const FINANCE_WORDS = [

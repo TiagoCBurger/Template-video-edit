@@ -7,17 +7,17 @@ import {
   spring,
   Easing,
 } from 'remotion'
-import { tokens } from '@motion/core'
-import { useFonts } from '../brand/useFonts'
-import { ChromeBar } from '../screens/GreenhouseDashboard/components/ChromeBar'
-import { Sidebar } from '../screens/GreenhouseDashboard/components/Sidebar'
-import { Header } from '../screens/GreenhouseDashboard/components/Header'
-import { WeatherCard } from '../screens/GreenhouseDashboard/components/WeatherCard'
-import { MetricCard } from '../screens/GreenhouseDashboard/components/MetricCard'
-import { AlertCard } from '../screens/GreenhouseDashboard/components/AlertCard'
-import { ActivityCard } from '../screens/GreenhouseDashboard/components/ActivityCard'
-import { DEFAULT_DASHBOARD_DATA } from '../screens/GreenhouseDashboard/types'
-import type { DashboardData } from '../screens/GreenhouseDashboard/types'
+import { tokens } from '@framecraft/core'
+import { useFonts } from '../../../brand/useFonts'
+import { ChromeBar } from '../../../screens/GreenhouseDashboard/components/ChromeBar'
+import { Sidebar } from '../../../screens/GreenhouseDashboard/components/Sidebar'
+import { Header } from '../../../screens/GreenhouseDashboard/components/Header'
+import { WeatherCard } from '../../../screens/GreenhouseDashboard/components/WeatherCard'
+import { MetricCard } from '../../../screens/GreenhouseDashboard/components/MetricCard'
+import { AlertCard } from '../../../screens/GreenhouseDashboard/components/AlertCard'
+import { ActivityCard } from '../../../screens/GreenhouseDashboard/components/ActivityCard'
+import { DEFAULT_DASHBOARD_DATA } from '../../../screens/GreenhouseDashboard/types'
+import type { DashboardData } from '../../../screens/GreenhouseDashboard/types'
 
 /* ── Camera constants ────────────────────────────────────── */
 const ACTIVITY_CX = 1420

@@ -5,8 +5,9 @@
 
 export const DEPENDENCY_VERSIONS = {
   framecraft: {
-    core: '^1.0.0',
-    cli: '^1.0.0',
+    core: '^0.1.0',
+    editor: '^0.1.0',
+    cli: '^0.1.0',
   },
   remotion: {
     remotion: '^4.0.257',

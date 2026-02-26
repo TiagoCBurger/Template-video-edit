@@ -7,7 +7,7 @@ import {
   spring,
   Easing,
 } from 'remotion'
-import { tokens } from '@motion/core'
+import { tokens } from '@framecraft/core'
 import { useFonts } from '../brand/useFonts'
 import { ChromeBar } from '../screens/GreenhouseDashboard/components/ChromeBar'
 import { Sidebar } from '../screens/GreenhouseDashboard/components/Sidebar'

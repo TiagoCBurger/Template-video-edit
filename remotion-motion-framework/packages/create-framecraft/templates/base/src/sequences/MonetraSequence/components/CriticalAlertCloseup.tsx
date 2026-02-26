@@ -1,8 +1,8 @@
 import React from 'react'
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, spring } from 'remotion'
-import { tokens } from '@motion/core'
-import { GreenhouseDashboard } from '../screens/GreenhouseDashboard'
-import type { DashboardData } from '../screens/GreenhouseDashboard'
+import { tokens } from '@framecraft/core'
+import { GreenhouseDashboard } from '../../../screens/GreenhouseDashboard'
+import type { DashboardData } from '../../../screens/GreenhouseDashboard'
 
 /* ── Camera math ────────────────────────────────────────────
    Dashboard (1920x1120) renders at effective scale ~0.867

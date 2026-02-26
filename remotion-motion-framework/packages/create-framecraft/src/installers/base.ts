@@ -17,7 +17,7 @@ export interface InstallerConfig {
 
 /**
  * Install base FrameCraft template
- * Copies the base template (editor + examples + config) to the target directory
+ * Copies the base template (examples, screens, sequences, brand) to the target directory
  */
 export async function installBase(config: InstallerConfig): Promise<void> {
   const { projectPath } = config
@@ -50,34 +50,19 @@ export async function installBase(config: InstallerConfig): Promise<void> {
   packageJson.name = config.projectName
   packageJson.dependencies = {
     '@framecraft/core': DEPENDENCY_VERSIONS.framecraft.core,
-    '@framecraft/cli': DEPENDENCY_VERSIONS.framecraft.cli,
+    '@framecraft/editor': DEPENDENCY_VERSIONS.framecraft.editor,
     react: DEPENDENCY_VERSIONS.react.react,
     'react-dom': DEPENDENCY_VERSIONS.react.reactDom,
     remotion: DEPENDENCY_VERSIONS.remotion.remotion,
     '@remotion/cli': DEPENDENCY_VERSIONS.remotion.cli,
-    '@remotion/player': DEPENDENCY_VERSIONS.remotion.player,
   }
 
   packageJson.devDependencies = {
     '@types/react': DEPENDENCY_VERSIONS.dev.typesReact,
     '@types/node': DEPENDENCY_VERSIONS.dev.typesNode,
     typescript: DEPENDENCY_VERSIONS.dev.typescript,
+    prettier: '^3.8.1',
   }
 
   fs.writeJsonSync(packageJsonPath, packageJson, { spaces: 2 })
-
-  // Update editor package.json
-  const editorPackageJsonPath = path.join(projectPath, 'editor/package.json')
-  if (fs.existsSync(editorPackageJsonPath)) {
-    const editorPackageJson = fs.readJsonSync(editorPackageJsonPath)
-    editorPackageJson.dependencies = {
-      '@framecraft/core': DEPENDENCY_VERSIONS.framecraft.core,
-      '@remotion/player': DEPENDENCY_VERSIONS.remotion.player,
-      react: DEPENDENCY_VERSIONS.react.react,
-      'react-dom': DEPENDENCY_VERSIONS.react.reactDom,
-      remotion: DEPENDENCY_VERSIONS.remotion.remotion,
-      zustand: '^5.0.2',
-    }
-    fs.writeJsonSync(editorPackageJsonPath, editorPackageJson, { spaces: 2 })
-  }
 }

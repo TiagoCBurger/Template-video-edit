@@ -1,6 +1,6 @@
 import React from 'react'
 import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate } from 'remotion'
-import { tokens, FadeIn, SlideIn, MotionText, GradientText, createBezierEasing, easings } from '@motion/core'
+import { tokens, FadeIn, SlideIn, MotionText, GradientText, createBezierEasing, easings } from '@framecraft/core'
 
 const easeOutSmooth = createBezierEasing(easings.easeOutSmooth)
 

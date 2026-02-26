@@ -1,4 +1,4 @@
-import type { ThemeVars } from '@motion/core'
+import type { ThemeVars } from '@framecraft/core'
 
 export const brandTokens: ThemeVars = {
   '--color-brand': '#6366f1',

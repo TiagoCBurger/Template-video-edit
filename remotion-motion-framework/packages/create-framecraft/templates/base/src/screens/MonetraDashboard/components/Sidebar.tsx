@@ -1,6 +1,6 @@
 import React from 'react'
 import { useCurrentFrame, useVideoConfig, spring } from 'remotion'
-import { tokens } from '@motion/core'
+import { tokens } from '@framecraft/core'
 import { MaterialIcon } from './MaterialIcon'
 import type { NavItemData } from '../types'
 import './Sidebar.css'

@@ -7,7 +7,7 @@ import {
   spring,
   Easing,
 } from 'remotion'
-import { tokens } from '@motion/core'
+import { tokens } from '@framecraft/core'
 import { useFonts } from '../brand/useFonts'
 import { Sidebar } from '../screens/MonetraDashboard/components/Sidebar'
 import { TopBar } from '../screens/MonetraDashboard/components/TopBar'

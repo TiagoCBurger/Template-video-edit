@@ -8,7 +8,7 @@ import {
   spring,
   Sequence,
 } from 'remotion'
-import { tokens } from '@motion/core'
+import { tokens } from '@framecraft/core'
 import { useFonts } from '../brand/useFonts'
 
 const ENTRY_DURATION = 26

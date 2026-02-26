@@ -1,21 +1,22 @@
 import React from 'react'
 import { AbsoluteFill, Series } from 'remotion'
-import { TitleScene } from '../compositions/TitleScene'
+import { TitleScene } from './components/TitleScene'
+import { FlickerText } from './components/FlickerText'
+import { LetterRevealText } from './components/LetterRevealText'
 
-export const ExampleSequence: React.FC = () => {
+export const IntroSequence: React.FC = () => {
   return (
     <AbsoluteFill>
       <Series>
         <Series.Sequence durationInFrames={90}>
           <TitleScene />
         </Series.Sequence>
-
-        {/* Adicione suas cenas aqui */}
-        {/*
-        <Series.Sequence durationInFrames={120}>
-          <OutraCena />
+        <Series.Sequence durationInFrames={60}>
+          <FlickerText />
         </Series.Sequence>
-        */}
+        <Series.Sequence durationInFrames={60}>
+          <LetterRevealText />
+        </Series.Sequence>
       </Series>
     </AbsoluteFill>
   )

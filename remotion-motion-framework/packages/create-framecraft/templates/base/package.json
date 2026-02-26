@@ -1,33 +1,26 @@
 {
-  "name": "remotion-motion-framework",
+  "name": "my-framecraft-project",
+  "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "remotion studio",
-    "build": "turbo build",
+    "dev": "framecraft-editor",
+    "studio": "remotion studio",
     "render": "remotion render",
-    "motion": "ts-node packages/cli/bin/motion.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@motion/cli": "workspace:*",
-    "@motion/core": "workspace:*",
-    "@remotion/cli": "^4.0.0",
-    "react": "^18.3.0",
-    "react-dom": "^18.3.0",
-    "remotion": "^4.0.0"
+    "@framecraft/core": "^0.1.0",
+    "@framecraft/editor": "^0.1.0",
+    "@remotion/cli": "^4.0.257",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.257"
   },
   "devDependencies": {
-    "@types/node": "^20.0.0",
-    "@types/react": "^18.0.0",
+    "@types/node": "^20.19.35",
+    "@types/react": "^18.3.18",
     "prettier": "^3.8.1",
-    "ts-node": "^10.0.0",
-    "turbo": "latest",
-    "typescript": "^5.0.0"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild"
-    ]
+    "typescript": "^5.7.2"
   }
 }

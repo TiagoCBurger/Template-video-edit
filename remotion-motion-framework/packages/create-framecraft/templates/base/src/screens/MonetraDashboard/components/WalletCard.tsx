@@ -1,5 +1,5 @@
 import React from 'react'
-import { tokens } from '@motion/core'
+import { tokens } from '@framecraft/core'
 import { MaterialIcon } from './MaterialIcon'
 import { useScaleIn, useSlideUp, useCounter } from './hooks'
 import type { WalletData } from '../types'

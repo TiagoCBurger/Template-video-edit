@@ -6,8 +6,8 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion'
-import { tokens } from '@motion/core'
-import { useFonts } from '../brand/useFonts'
+import { tokens } from '@framecraft/core'
+import { useFonts } from '../../../brand/useFonts'
 
 /* ── Types ────────────────────────────────────────────────── */
 export interface WordScheduleItem {

@@ -7,16 +7,16 @@ import {
   spring,
   Easing,
 } from 'remotion'
-import { tokens } from '@motion/core'
-import { useFonts } from '../brand/useFonts'
-import { Sidebar } from '../screens/MonetraDashboard/components/Sidebar'
-import { TopBar } from '../screens/MonetraDashboard/components/TopBar'
-import { WalletCard } from '../screens/MonetraDashboard/components/WalletCard'
-import { StatCard } from '../screens/MonetraDashboard/components/StatCard'
-import { BarChart } from '../screens/MonetraDashboard/components/BarChart'
-import { RightPanel } from '../screens/MonetraDashboard/components/RightPanel'
-import { DEFAULT_MONETRA_DATA } from '../screens/MonetraDashboard/types'
-import type { MonetraDashboardData } from '../screens/MonetraDashboard/types'
+import { tokens } from '@framecraft/core'
+import { useFonts } from '../../../brand/useFonts'
+import { Sidebar } from '../../../screens/MonetraDashboard/components/Sidebar'
+import { TopBar } from '../../../screens/MonetraDashboard/components/TopBar'
+import { WalletCard } from '../../../screens/MonetraDashboard/components/WalletCard'
+import { StatCard } from '../../../screens/MonetraDashboard/components/StatCard'
+import { BarChart } from '../../../screens/MonetraDashboard/components/BarChart'
+import { RightPanel } from '../../../screens/MonetraDashboard/components/RightPanel'
+import { DEFAULT_MONETRA_DATA } from '../../../screens/MonetraDashboard/types'
+import type { MonetraDashboardData } from '../../../screens/MonetraDashboard/types'
 
 /* ── Camera ── */
 const CHART_CY = 790                       // centro vertical do chart (header + SVG + labels)

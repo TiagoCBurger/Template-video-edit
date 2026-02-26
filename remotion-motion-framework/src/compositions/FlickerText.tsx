@@ -6,7 +6,7 @@ import {
   useCurrentFrame,
   useVideoConfig,
 } from 'remotion'
-import { tokens } from '@motion/core'
+import { tokens } from '@framecraft/core'
 import { useFonts } from '../brand/useFonts'
 
 /* ── Types ────────────────────────────────────────────────── */

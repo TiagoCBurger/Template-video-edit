@@ -1,0 +1,42 @@
+{
+  "name": "@framecraft/editor",
+  "version": "0.1.0",
+  "description": "Visual editor for FrameCraft motion graphics",
+  "type": "module",
+  "bin": {
+    "framecraft-editor": "./bin/editor.js"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "bin",
+    "src",
+    "index.html",
+    "vite.config.ts",
+    "tsconfig.json"
+  ],
+  "dependencies": {
+    "@remotion/player": "^4.0.257",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.257",
+    "vite": "^6.4.1",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@framecraft/core": "workspace:*",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "typescript": "^5.7.2"
+  },
+  "peerDependencies": {
+    "@framecraft/core": "^0.1.0"
+  }
+}
